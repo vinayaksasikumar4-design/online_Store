@@ -3,12 +3,6 @@ session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
 
-// Ensure customer is logged in
-if(!is_logged_in() || !is_customer()){
-    header("Location: ../auth/login.php");
-    exit;
-}
-
 // Get product ID
 $product_id = intval($_GET['id'] ?? 0);
 if($product_id <= 0){

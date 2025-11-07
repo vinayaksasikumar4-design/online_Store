@@ -3,12 +3,6 @@ session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
 
-// Ensure customer is logged in
-if(!is_logged_in() || !is_customer()){
-    header("Location: online_store/auth/login.php");
-    exit;
-}
-
 // Handle search
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 

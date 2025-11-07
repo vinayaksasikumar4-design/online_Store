@@ -3,12 +3,6 @@ session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
 
-// Redirect if not logged in or not customer
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'customer') {
-    header("Location: ../auth/login.php");
-    exit;
-}
-
 $user_id = $_SESSION['user_id'];
 
 // Fetch orders for this customer

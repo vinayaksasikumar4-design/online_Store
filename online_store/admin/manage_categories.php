@@ -3,12 +3,6 @@ session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
 
-// Ensure only admin can access
-if(!is_logged_in() || !is_admin()){
-    header("Location: ../auth/login.php");
-    exit;
-}
-
 // Handle Add Category
 if(isset($_POST['add_category'])){
     $name = trim($_POST['name']);

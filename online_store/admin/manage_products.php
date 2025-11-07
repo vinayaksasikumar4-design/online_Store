@@ -2,10 +2,6 @@
 session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
-if(!is_logged_in() || !is_admin()){
-    header("Location: ../auth/login.php");
-    exit;
-}
 
 // --- Fetch Categories for Dropdown ---
 $cats = $conn->query("SELECT * FROM categories ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);

@@ -3,12 +3,6 @@ session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
 
-// Only allow customers
-if(!is_logged_in() || !is_customer()){
-    header("Location: ../auth/login.php");
-    exit;
-}
-
 $user_id = $_SESSION['user_id'];
 $success = '';
 $error = '';

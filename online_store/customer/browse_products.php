@@ -3,12 +3,6 @@ session_start();
 include '../includes/config.php';
 include '../includes/functions.php';
 
-// Ensure customer is logged in
-if(!is_logged_in() || !is_customer()){
-    header("Location: ../auth/login.php");
-    exit;
-}
-
 // Get category ID from URL if available
 $category_id = isset($_GET['category']) ? intval($_GET['category']) : 0;
 
